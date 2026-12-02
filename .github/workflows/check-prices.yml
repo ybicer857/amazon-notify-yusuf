@@ -1,0 +1,63 @@
+name: Amazon Depo Fiyat Takip
+
+on:
+  schedule:
+    # Her 30 dakikada bir otomatik kontrol eder (UTC saatine göre)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: 'Sadece ntfy.sh test bildirimi gönder'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-depo-fiyat-takip
+  cancel-in-progress: false
+
+jobs:
+  check-prices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Bağımlılıkları yükle
+        run: npm ci
+
+      - name: Test bildirimi gönder
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_notify == true }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+        run: npm run test-notify
+
+      - name: Amazon Depo fiyatlarını kontrol et
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_notify == true) }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          COOLDOWN_HOURS: ${{ vars.COOLDOWN_HOURS || '12' }}
+        run: npm start
+
+      - name: Durum dosyasını (state.json) kaydet
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_notify == true) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet state.json; then
+            git add state.json
+            git commit -m "chore: update price check state [skip ci]"
+            git push
+          fi

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Örnek Ürün (Kendi ürününüzle değiştirin)",
+    "url": "https://www.amazon.com.tr/dp/B09V3KXJPB",
+    "targetPrice": 15000,
+    "enabled": false,
+    "conditions": []
+  }
+]

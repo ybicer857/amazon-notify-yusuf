@@ -1,0 +1,17 @@
+{
+  "name": "amazon-depo-fiyat-takip",
+  "version": "1.0.0",
+  "description": "Amazon.com.tr Amazon Depo fiyat takip ve ntfy.sh bildirim botu",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "test-notify": "node src/index.js --test-notify"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
