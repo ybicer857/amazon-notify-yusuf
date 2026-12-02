@@ -20,6 +20,10 @@ test('extractAsin farklı URL ve ASIN biçimlerini ayıklar', () => {
     extractAsin('https://www.amazon.com.tr/gp/product/b08n5wrwnw?th=1'),
     'B08N5WRWNW'
   );
+  assert.equal(
+    extractAsin('https://www.amazon.com.tr/gp/aw/d/B0GR1F572S?th=1'),
+    'B0GR1F572S'
+  );
   assert.equal(extractAsin('https://example.com/urun'), null);
 });
 

@@ -1,9 +1,30 @@
 [
   {
-    "name": "Örnek Ürün (Kendi ürününüzle değiştirin)",
-    "url": "https://www.amazon.com.tr/dp/B09V3KXJPB",
-    "targetPrice": 15000,
-    "enabled": false,
+    "name": "512GB SSD - Renk 1 (B0GR1F572S)",
+    "url": "https://www.amazon.com.tr/dp/B0GR1F572S",
+    "targetPrice": 65000,
+    "enabled": true,
+    "conditions": []
+  },
+  {
+    "name": "512GB SSD - Renk 2 (B0GR14PNCY)",
+    "url": "https://www.amazon.com.tr/dp/B0GR14PNCY",
+    "targetPrice": 65000,
+    "enabled": true,
+    "conditions": []
+  },
+  {
+    "name": "512GB SSD - Renk 3 (B0GR1KVLC2)",
+    "url": "https://www.amazon.com.tr/dp/B0GR1KVLC2",
+    "targetPrice": 65000,
+    "enabled": true,
+    "conditions": []
+  },
+  {
+    "name": "512GB SSD - Renk 4 (B0GR1J46YC)",
+    "url": "https://www.amazon.com.tr/dp/B0GR1J46YC",
+    "targetPrice": 65000,
+    "enabled": true,
     "conditions": []
   }
 ]

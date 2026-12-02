@@ -31,6 +31,7 @@ export function extractAsin(input) {
   const patterns = [
     /\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/i,
     /\/gp\/product\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+    /\/gp\/aw\/d\/([A-Z0-9]{10})(?:[/?#]|$)/i,
     /\/gp\/offer-listing\/([A-Z0-9]{10})(?:[/?#]|$)/i,
     /[?&]asin=([A-Z0-9]{10})(?:&|$)/i,
   ];
